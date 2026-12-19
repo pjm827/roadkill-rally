@@ -1,0 +1,13 @@
+{
+  "name": "Roadkill Rally",
+  "short_name": "Roadkill Rally",
+  "description": "A passenger-only road-trip guessing game.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101a15",
+  "theme_color": "#17291f",
+  "icons": [
+    {"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}

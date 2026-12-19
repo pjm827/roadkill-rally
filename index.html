@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17291f">
+<meta name="description" content="Roadkill Rally — a passenger-only road-trip guessing game.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>Roadkill Rally</title>
+<style>
+:root{color-scheme:dark;--bg:#101a15;--panel:#1b2a22;--panel2:#26382d;--ink:#f4f7f3;--muted:#b9c8bd;--accent:#a7d6a4;--line:#3b5042}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:24px 18px 18px;background:linear-gradient(145deg,#203b2b,#101a15);border-bottom:1px solid var(--line)}
+.wrap{max-width:760px;margin:auto;padding:16px}h1{font-size:clamp(2rem,8vw,3.2rem);margin:6px 0;letter-spacing:.04em}h2{font-size:1.2rem;margin:0 0 12px}.eyebrow{color:var(--accent);font-size:.75rem;font-weight:800;letter-spacing:.14em}
+.sub{color:var(--muted);margin:6px 0 0}.stats{display:flex;gap:10px;margin-top:18px}.stat{flex:1;background:#ffffff12;border:1px solid #ffffff20;border-radius:12px;padding:10px}.stat small{display:block;color:var(--muted)}.stat b{font-size:1.45rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}.row{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}.grow{flex:1;min-width:0}
+input{width:100%;background:#101a15;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit;min-width:0}
+button{border:0;border-radius:11px;padding:11px 14px;background:var(--accent);color:#142016;font-weight:750;font-size: .95rem;cursor:pointer}
+button.secondary{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}button.danger{background:#57312e;color:#fff}button:disabled{opacity:.4;cursor:not-allowed}
+.pill{border:1px solid var(--line);border-radius:999px;padding:5px 9px;color:var(--muted);font-size:.75rem}
+.species{display:grid;grid-template-columns:1fr 90px;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.species:last-child{border:0}.animal{font-weight:700}.hint{font-size:.78rem;color:var(--muted)}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.tabs button{padding:8px 11px}
+.score{font-weight:800;font-size:1.15rem}.leader{border-color:#9bcf91;background:#243a2b}
+footer{color:var(--muted);font-size:.75rem;text-align:center;padding:16px 8px 30px}
+#install{display:none}.notice{background:#3c3320;border:1px solid #76633a;padding:12px;border-radius:12px;color:#f4e7bd;font-size:.85rem}
+@media(min-width:600px){.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid .card{margin:0}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="eyebrow">PASSENGER-ONLY ROAD TRIP GAME</div><h1>ROADKILL RALLY</h1>
+<p class="sub">Count the roadkill. Beat your friends.</p>
+<div class="stats">
+ <div class="stat"><small>Players</small><b id="playerCount">2</b></div>
+ <div class="stat"><small>Confirmed sightings</small><b id="totalSeen">0</b></div>
+ <div class="stat"><small>Leader</small><b id="leaderName">—</b></div>
+</div></div></header>
+<main class="wrap">
+<div class="notice">Safety first: passengers only may use this game. The driver must never operate the phone or be distracted. Count only clearly confirmed dead animals; never stop or maneuver unsafely to inspect wildlife.</div>
+<section class="card">
+ <div class="row between"><h2>1 · Trip & players</h2><span class="pill" id="phase">SETUP</span></div>
+ <label class="hint" for="tripName">Trip name</label><input id="tripName" value="Road Trip #1">
+ <div id="players" style="margin-top:12px"></div>
+ <div class="row" style="margin-top:10px"><button id="addPlayer" class="secondary">＋ Add player</button><button id="start">Lock predictions & start</button></div>
+</section>
+<div class="grid">
+<section class="card">
+ <h2>2 · Predictions</h2><p class="hint">Each player predicts the number of dead animals before the trip starts.</p>
+ <div id="playerTabs" class="tabs"></div><div id="predictions"></div>
+</section>
+<section class="card">
+ <h2>3 · Confirmed dead-animal counter</h2><p class="hint">Only confirmed dead animals count. Do not count the same animal twice.</p>
+ <div id="counter"></div>
+</section>
+</div>
+<section class="card">
+ <div class="row between"><h2>4 · Live leaderboard</h2><span class="pill">10 points max per category</span></div>
+ <div id="leaderboard"></div>
+ <button id="finish" style="width:100%;margin-top:12px" disabled>Finish trip & crown champion 🏆</button>
+ <div id="winner" aria-live="polite"></div>
+</section>
+<button id="install" class="secondary" style="width:100%">Install Roadkill Rally</button>
+<footer>Roadkill Rally · This starter version stores the game on this device. Separate-phone live multiplayer requires an online room/server.</footer>
+</main>
+<script src="app.js"></script>
+</body></html>
